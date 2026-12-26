@@ -323,6 +323,146 @@
       .match-date, .match-status, .match-actions { justify-self: center; }
       section { padding: 3rem 1rem; }
     }
+    .legends-section {
+    background: linear-gradient(180deg, #0b0f19 0%, #131b2e 100%);
+    color: #ffffff;
+    padding: 80px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.legends-section .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Заголовок секции */
+.legends-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.legends-badge {
+    display: inline-block;
+    color: #d4af37;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: rgba(212, 175, 55, 0.1);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.legends-header h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin: 0 0 12px;
+    background: linear-gradient(90deg, #ffffff 0%, #f3d678 50%, #d4af37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.legends-header p {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* Сетка карточек */
+.legends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+}
+
+.legend-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 16px;
+    padding: 32px 26px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.legend-card:hover {
+    transform: translateY(-6px);
+    border-color: #d4af37;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Огромный игровой номер на фоне */
+.legend-number {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    font-size: 6.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(212, 175, 55, 0.12);
+    pointer-events: none;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.legend-card:hover .legend-number {
+    color: rgba(212, 175, 55, 0.24);
+}
+
+.legend-years {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 6px;
+}
+
+.legend-info h3 {
+    font-size: 1.5rem;
+    margin: 0 0 6px;
+    color: #ffffff;
+}
+
+.legend-pos {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    font-weight: 600;
+    margin: 0 0 14px;
+}
+
+.legend-bio {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    line-height: 1.55;
+    margin: 0 0 24px;
+}
+
+/* Нижний блок со статистикой */
+.legend-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.legend-stats strong {
+    display: block;
+    font-size: 1.35rem;
+    color: #f3d678;
+    font-weight: 800;
+}
+
+.legend-stats span {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
   </style>
 </head>
 <body>
@@ -488,6 +628,65 @@
       </div>
     </div>
   </section>
+  <section id="legends" class="legends-section">
+    <div class="container">
+        <div class="legends-header">
+            <span class="legends-badge">ЗАЛ СЛАВЫ КЛУБА</span>
+            <h2>LEGENDS</h2>
+            <p>Игроки, вписавшие свои имена в золотую историю нашей команды</p>
+        </div>
+
+        <div class="legends-grid">
+            <!-- Карточка 1 -->
+            <div class="legend-card">
+                <div class="legend-number">10</div>
+                <div class="legend-info">
+                    <span class="legend-years">2004 – 2019</span>
+                    <h3>Алексей Воронов</h3>
+                    <p class="legend-pos">Атакующий полузащитник • Капитан</p>
+                    <p class="legend-bio">Бессменный лидер команды на протяжении 15 сезонов. Автор победного гола в финале Кубка 2012 года.</p>
+                    <div class="legend-stats">
+                        <div><strong>482</strong><span>Матча</span></div>
+                        <div><strong>164</strong><span>Гола</span></div>
+                        <div><strong>7</strong><span>Трофеев</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="legend-card">
+                <div class="legend-number">1</div>
+                <div class="legend-info">
+                    <span class="legend-years">1998 – 2014</span>
+                    <h3>Дмитрий Соколов</h3>
+                    <p class="legend-pos">Вратарь</p>
+                    <p class="legend-bio">Рекордсмен клуба по количеству «сухих» матчей подряд. Трёхкратный обладатель приза лучшему вратарю лиги.</p>
+                    <div class="legend-stats">
+                        <div><strong>415</strong><span>Матчей</span></div>
+                        <div><strong>198</strong><span>На ноль</span></div>
+                        <div><strong>5</strong><span>Трофеев</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="legend-card">
+                <div class="legend-number">9</div>
+                <div class="legend-info">
+                    <span class="legend-years">2008 – 2021</span>
+                    <h3>Марко Ковач</h3>
+                    <p class="legend-pos">Центральный нападающий</p>
+                    <p class="legend-bio">Лучший бомбардир в истории клуба. Четырежды выигрывал золотую бутсу чемпионата.</p>
+                    <div class="legend-stats">
+                        <div><strong>360</strong><span>Матчей</span></div>
+                        <div><strong>218</strong><span>Голов</span></div>
+                        <div><strong>6</strong><span>Трофеев</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
   <!-- MATCHES -->
   <section id="matches" class="fade-in" style="background: var(--dark-2); max-width:none; padding-left:2rem; padding-right:2rem;">
